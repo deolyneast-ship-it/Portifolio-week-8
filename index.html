@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deolyn East | AI Orchestrator & UI/UX Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --lilac: #B19CD9;
+      }
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+        cursor: none; /* Custom cursor */
+      }
+      h1, h2, h3, h4 {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      ::selection {
+        background-color: var(--lilac);
+        color: #000;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--lilac);
+        border-radius: 10px;
+      }
+      /* Glassmorphism */
+      .glass {
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(177, 156, 217, 0.1);
+      }
+      .lilac-text {
+        color: var(--lilac);
+      }
+      .lilac-border {
+        border-color: var(--lilac);
+      }
+      .lilac-glow {
+        box-shadow: 0 0 20px rgba(177, 156, 217, 0.2);
+      }
+      .lilac-glow-hover:hover {
+        box-shadow: 0 0 30px rgba(177, 156, 217, 0.4);
+      }
+      /* Mesh Gradient Background */
+      .mesh-bg {
+        background-image: 
+          radial-gradient(at 0% 0%, hsla(260,100%,70%,0.1) 0, transparent 50%), 
+          radial-gradient(at 100% 100%, hsla(260,100%,70%,0.05) 0, transparent 50%);
+      }
+      /* Custom Cursor */
+      #custom-cursor {
+        width: 20px;
+        height: 20px;
+        background: var(--lilac);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+        transition: transform 0.1s ease-out;
+      }
+      .cursor-follower {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--lilac);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transition: transform 0.15s ease-out;
+        opacity: 0.3;
+      }
+      @media (max-width: 768px) {
+        body { cursor: auto; }
+        #custom-cursor, .cursor-follower { display: none; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="custom-cursor"></div>
+    <div id="root"></div>
+    <script>
+      const cursor = document.getElementById('custom-cursor');
+      const follower = document.createElement('div');
+      follower.className = 'cursor-follower';
+      document.body.appendChild(follower);
+
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate3d(${e.clientX - 10}px, ${e.clientY - 10}px, 0)`;
+        follower.style.transform = `translate3d(${e.clientX - 20}px, ${e.clientY - 20}px, 0)`;
+      });
+
+      document.addEventListener('mousedown', () => {
+        cursor.style.transform += ' scale(0.8)';
+      });
+      document.addEventListener('mouseup', () => {
+        cursor.style.transform = cursor.style.transform.replace(' scale(0.8)', '');
+      });
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
